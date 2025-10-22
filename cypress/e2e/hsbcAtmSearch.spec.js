@@ -3,6 +3,18 @@ const atmPage = new AtmLocatorPage();
 
 describe('HSBC ATM/Branch Test Suite', () => {
 
+  beforeEach(() => {
+    // Runs before each test
+    cy.viewport(1280, 720); // Set browser size
+  });
+
+  afterEach(function () {
+    // Capture screenshot after each test
+    const testName = this.currentTest.title.replace(/[^a-zA-Z0-9]/g, '_');
+    const status = this.currentTest.state; // 'passed' or 'failed'
+    cy.screenshot(`${testName}_${status}`);
+  });
+
   it('TC1: Open HSBC homepage', () => {
     atmPage.visitHomePage();
     cy.title().should('include', 'HSBC');
@@ -41,38 +53,23 @@ describe('HSBC ATM/Branch Test Suite', () => {
     // Already handled in typeCountry method
   });
 
-// TC9: Search and validate ATM header
-// TC9: Validate ATM Header name is showing as Rajbhavan Road
-it('TC9: Validate ATM Header name is showing as Rajbhavan Road', () => {
-  cy.visit('https://www.hsbc.co.in/branch-finder/');
-  atmPage.validateAtmHeader('Rajbhavan Road');
-});
+  it('TC9: Validate ATM Header name is showing as Rajbhavan Road', () => {
+    cy.visit('https://www.hsbc.co.in/branch-finder/');
+    atmPage.validateAtmHeader('Rajbhavan Road');
+  });
 
-// TC10: Visit the page (starting where TC9 left off) and click Show More
-it('TC10: Click on Show More results button', () => {
-  // Visit same page again (optional if you want fresh load)
-  cy.visit('https://www.hsbc.co.in/branch-finder/');
+  it('TC10: Click on Show More results button', () => {
+    cy.visit('https://www.hsbc.co.in/branch-finder/');
+    atmPage.validateAtmHeader('Rajbhavan Road');
+    atmPage.clickShowMore();
+  });
 
-  // Select the same ATM again so page is ready
-  atmPage.validateAtmHeader('Rajbhavan Road');
-
-  // Click Show More immediately
-  atmPage.clickShowMore();
-});
-
-// TC11: Check second ATM branch tooltip is displayed (on the same page)
-it('TC11: Check second ATM branch tooltip is displayed', () => {
-  // The page is already loaded and Show More clicked from TC10
-  cy.visit('https://www.hsbc.co.in/branch-finder/');
-
-  // Select the same ATM again so page is ready
-  atmPage.validateAtmHeader('Rajbhavan Road');
-
-  // Click Show More immediately
-  atmPage.clickShowMore();
-  atmPage.validateSecondAtmTooltip();
-});
-
+  it('TC11: Check second ATM branch tooltip is displayed', () => {
+    cy.visit('https://www.hsbc.co.in/branch-finder/');
+    atmPage.validateAtmHeader('Rajbhavan Road');
+    atmPage.clickShowMore();
+    atmPage.validateSecondAtmTooltip();
+  });
 
   it('TC12: Check Instagram icon in footer', () => {
     cy.visit('https://www.hsbc.co.in/branch-finder/');
@@ -99,10 +96,9 @@ it('TC11: Check second ATM branch tooltip is displayed', () => {
     atmPage.clickHsbcLogo();
   });
 
-it('TC17: Validate homepage by title', () => {
-  atmPage.validateHomepageTitle(); // defaults to 'HSBC'
-});
-
+  it('TC17: Validate homepage by title', () => {
+    atmPage.validateHomepageTitle();
+  });
 
   it('TC18: Scroll down to bottom', () => {
     atmPage.scrollToBottom();

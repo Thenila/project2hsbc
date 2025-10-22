@@ -15,6 +15,11 @@ describe('HSBC Login Test Scenario', () => {
     loginPage.openHomePage()
     loginPage.closeCookieBanner()
   })
+  afterEach(function () {
+    const testName = this.currentTest.title.replace(/[^a-zA-Z0-9]/g, '_')
+    const status = this.currentTest.state // 'passed' or 'failed'
+    cy.screenshot(`${testName}_${status}`)
+  })
 
   it('1. Open HSBC Homepage', () => {
     cy.url().should('include', 'hsbc.co.in')
